@@ -96,3 +96,55 @@ a { color: inherit; }
   border-radius: 99px; text-decoration: none; transition: 0.2s; }
 .info .socials a:hover { background: var(--grad); color: #12081f; }
 .info .socials a { display: inline-flex; align-items: center; gap: 0.5rem; }
+/* Compact Work section: fits on one screen */
+#work { padding: 4.5rem 0 1rem; }
+#work h2 { font-size: clamp(1.6rem, 5vh, 2.4rem); margin-bottom: 0.75rem; }
+#work .cards { margin-bottom: 1.25rem; gap: 1rem; }
+#work .card { font-size: 0.75rem; line-height: 1.3; gap: 0.25rem; }
+#work .card img { aspect-ratio: auto; height: 26vh; }
+#work .slot { aspect-ratio: auto; height: 14vh; }
+/* Compact detail popup */
+.modal { width: min(30rem, 100% - 2rem); }
+.modal-body { gap: 0.5rem; padding: 1rem 1.25rem; }
+.modal-body h3, .modal-body p { margin: 0; }
+.modal-body p { font-size: 0.85rem; line-height: 1.5; }
+.modal .chip { font-size: 0.8rem; }
+.modal img { width: 100%; max-height: 45vh; object-fit: contain; }
+/* Skills: two cards with diamond bullets */
+.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+.skills-grid > div { padding: 1.25rem 1.5rem; border: 1px solid var(--line);
+  border-radius: 1rem; background: rgba(255, 255, 255, 0.04); }
+.skills-grid h3 { margin: 0 0 0.75rem; padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line); }
+.tags { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.tags li { display: flex; align-items: center; gap: 0.75rem;
+  padding: 0; border: 0; font-size: 0.95rem; }
+.tags li::before { content: ""; width: 0.45rem; height: 0.45rem; flex-shrink: 0;
+  background: var(--grad); transform: rotate(45deg); }
+
+@media (max-width: 45rem) {
+  .skills-grid { grid-template-columns: 1fr; }
+}
+/* Compact Background section */
+#background { padding: 4rem 0 1rem; }
+#background h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+#background p { margin: 0 0 0.5rem; font-size: 0.85rem; line-height: 1.5; }
+#background .skills-grid { margin-top: 0.75rem; }
+#background .skills-grid > div { padding: 0.75rem 1rem; }
+#background .skills-grid h3 { margin-bottom: 0.5rem; padding-bottom: 0.35rem; }
+#background .tags { gap: 0.15rem; }
+#background .tags li { font-size: 0.85rem; line-height: 1.5; }
+#background .pill { margin-top: 0.75rem; padding: 0.5rem 1.5rem; }
+/* ---------- Consistent font sizes (keep this last) ---------- */
+:root {
+  --h2: clamp(2rem, 6vh, 2.75rem);  /* section titles */
+  --h3: 1.25rem;                    /* subtitles */
+  --text: 1rem;                     /* normal text */
+  --small: 0.9rem;                  /* cards and small buttons */
+}
+
+h2, #work h2 { font-size: var(--h2); }
+h3, #background h3, .modal-body h3 { font-size: var(--h3); }
+p, .nav a, .pill, #background p, #background .tags li,
+.modal-body p { font-size: var(--text); }
+.card, #work .card, .modal .chip { font-size: var(--small); }

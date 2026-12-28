@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { FaLinkedin, FaInstagram, FaTiktok } from "react-icons/fa6";
-import { profile, education, experience, events, projects } from "./data.js";
+import { profile, education, hardSkills, softSkills, events, projects } from "./data.js";
 import useReveal from "./hooks/useReveal.js";
 import DetailModal from "./components/DetailModal.jsx";
 
 const navLinks = [
-  { id: "about", label: "My story" },
+  { id: "about", label: "About me" },
   { id: "background", label: "Background" },
-  { id: "work", label: "Work" },
+  { id: "work", label: "Event Experience" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -40,6 +40,20 @@ function Cards({ items, onSelect }) {
   );
 }
 
+// A heading with a row of skill tags
+function Skills({ title, items }) {
+  return (
+    <>
+      <h3>{title}</h3>
+      <ul className="tags">
+        {items.map((skill) => (
+          <li key={skill}>{skill}</li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 export default function App() {
   const [selected, setSelected] = useState(null);
 
@@ -55,8 +69,9 @@ export default function App() {
         <div className="two">
           <div>
             <h1>
-              Hi, I’m <span>{profile.name}</span>, a student who loves <span>events and code</span>.
+              Hi, I’m <span>{profile.name}</span>
             </h1>
+            <p>{profile.headline}</p>
             <a className="pill" href="#about">Get to know me</a>
           </div>
           <img className="frame" src={profile.photo} alt={profile.name} />
@@ -67,7 +82,7 @@ export default function App() {
         <div className="two">
           <img className="frame" src={profile.storyPhoto} alt={`${profile.name} at an event`} />
           <div>
-            <h2>My story</h2>
+            <h2>About me</h2>
             {profile.about.map((text) => (
               <p key={text}>{text}</p>
             ))}
@@ -84,10 +99,14 @@ export default function App() {
             {education.map((item) => (
               <p key={item.years}>{item.detail}, {item.place}, {item.years}.</p>
             ))}
-            <h3>Experience</h3>
-            {experience.map((item) => (
-              <p key={item.role + item.year}>{item.role}, {item.place}, {item.year}.</p>
-            ))}
+            <div className="skills-grid">
+              <div>
+                <Skills title="Hard Skills" items={hardSkills} />
+              </div>
+              <div>
+                <Skills title="Soft Skills" items={softSkills} />
+              </div>
+            </div>
             <a className="pill" href="#work">My Experience →</a>
           </div>
         </div>
@@ -103,7 +122,7 @@ export default function App() {
       <Section id="contact">
         <div className="two">
           <div>
-            <h2>My Profile</h2>
+            <h2>Contact</h2>
             <div className="info">
               <div>
                 <h3>Location</h3>
